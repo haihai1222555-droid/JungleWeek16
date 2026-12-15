@@ -24,7 +24,7 @@ python -m venv .venv
 pip install -r requirements.txt
 Copy-Item .env.example .env     # 이미 .env가 있으면 생략
 # .env의 BAZE_API_KEY= 뒤에 키를 입력
-python seed.py                  # 게시글 37개 (--reset 으로 다시 생성)
+python seed.py                  # 게시글 39개 (--reset 으로 다시 생성)
 python app.py                   # http://127.0.0.1:5000
 ```
 
@@ -87,7 +87,7 @@ tool_logs(id, source, tool, arguments, ok, error, duration_ms, created_at)
 agent_runs(id, request, request_type, result, created_at)
 ```
 
-seed data(`seed_posts.json`)는 OS, 네트워크, 알고리즘, RAG/Agent, 회고, 팀 생활 주제의 게시글 37개입니다. 작성일은 `days_ago`로 저장해 seed 시점 기준으로 계산하므로 "이번 주" 요청이 언제나 동작합니다.
+seed data(`seed_posts.json`)는 OS, 네트워크, 알고리즘, RAG/Agent, 회고, 팀 생활 주제의 게시글 39개입니다. 500자를 넘는 긴 글 2개(#38, #39)는 여러 chunk로 나뉘어 분할과 overlap을 확인할 수 있습니다. 작성일은 `days_ago`로 저장해 seed 시점 기준으로 계산하므로 "이번 주" 요청이 언제나 동작합니다.
 
 ## RAG 구현 방식 (`board/rag.py`)
 
